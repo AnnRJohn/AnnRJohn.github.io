@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wildlife Strikes | Ann R John</title>
+<meta name="description" content="Using machine learning to predict aircraft damage from wildlife strikes, before they become disasters.">
+<meta property="og:title" content="Wildlife Strikes | Ann R John">
+<meta property="og:description" content="Using machine learning to predict aircraft damage from wildlife strikes, before they become disasters.">
+<meta property="og:image" content="https://annrjohn.github.io/assets/wildlife.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E😀%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<img class="cover" src="../assets/wildlife.jpg" alt="A person inside a large wind tunnel fan">
+<div class="wrap">
+<main class="study">
+<span class="face" aria-hidden="true">✈️</span>
+<h1>When Birds Meet Jets: Predicting Aircraft Damage from Wildlife Strikes</h1>
+<p class="sub">A data science deep-dive into 30+ years of FAA wildlife strike data, and what a Decision Tree can teach us about keeping skies safe.</p>
+<ul class="tags"><li>Python</li><li>Machine Learning</li><li>Data Cleaning</li><li>Business Analytics</li><li>Data Analytics</li><li>Data Visualization</li></ul>
+<div class="summary"><h2>TL;DR</h2>
+<p>Wildlife strikes cost the aviation industry over $1.2 billion annually.</p>
+<p>Using 288,810 FAA strike records spanning 1990–2023, this project built a Decision Tree classifier to predict whether a wildlife strike will cause aircraft damage, achieving up to 94.25% accuracy.</p>
+<p>Key risk factors include bird size, the aircraft component struck, the phase of flight, and the time of day. The results offer concrete, actionable safety recommendations for airports, pilots, and aviation regulators.</p></div>
+
+<h2>1. The Problem: A Billion-Dollar Safety Challenge</h2>
+<p>Every year, thousands of birds, from mourning doves to Canada geese, collide with commercial and private aircraft across the United States. Most strikes are minor nuisances, but some are catastrophic. The question this project set out to answer is deceptively simple:</p>
+<p><em>"Can we predict whether a wildlife strike will cause aircraft damage, based on the characteristics of the incident?"</em></p>
+<p>If we can answer that with confidence, aviation safety teams can shift from reactive incident management to proactive risk prevention by deploying wildlife control resources at the right airports, during the right seasons, and for the right aircraft.</p>
+<p>The stakes are real. Wildlife strikes cost the U.S. aviation industry over $1.2 billion annually in direct repair costs, delays, diversions, and insurance claims. And as the data will show, the problem is getting dramatically worse over time.</p>
+
+<h2>2. The Dataset: 34 Years of FAA Strike Records</h2>
+<p>The analysis draws on the FAA Wildlife Strike Database, one of the most comprehensive aviation safety datasets in the world. It covers 1990 to 2023 and includes 288,810 individual incident records, each described by 100 feature columns.</p>
+<p>Features fall into four categories: temporal information (date, time, month, year), aircraft characteristics (type, mass, operator, engine configuration), wildlife details (species size: small, medium, or large), and incident specifics (phase of flight, components struck, damage level).</p>
+<p>The target variable is <code>INDICATED_DAMAGE</code>, a binary label indicating whether the strike caused damage to the aircraft (Yes/No). This makes the project a binary classification problem.</p>
+
+<h2>3. Methodology: From Raw Data to Decision Tree</h2>
+<p>The project followed a structured, end-to-end data science workflow across five stages.</p>
+<h3>🧭 Step 1: Data Cleaning &amp; Preprocessing</h3>
+<ul><li>Over 25 columns were dropped due to high missingness or irrelevance, including runway codes, reporter names, free-text comment fields, and band numbers.</li><li>Missing values in injury and fatality counts were filled with zero.</li><li>Unknown states and aircraft classes were standardized.</li><li>Airline operator codes were normalized to a consistent format, mapping codes like UAL (United), DAL (Delta), and SWA (Southwest) to clean labels.</li></ul>
+<h3>🧩 Step 2: Feature Engineering</h3>
+<ul><li>The most important engineered feature was <code>Component_Struck</code>, created by collapsing 13 binary STR columns into a single categorical variable with values like Engine, Wing, Tail, Windshield, Fuselage, Radome, Multiple, and None.</li><li>This improved model clarity and made the results far more interpretable.</li></ul>
+<h3>📊 Step 3: Exploratory Data Analysis (EDA)</h3>
+<ul><li>Temporal trends, geographic distributions, species breakdowns, time-of-day patterns, and flight phase analyses were conducted using visualizations and summary statistics to uncover the hidden structure of the dataset.</li></ul>
+<h3>🧪 Step 4: Statistical Analysis</h3>
+<ul><li>Chi-Squared Tests of Independence were applied to validate whether key categorical variables were statistically associated with aircraft damage, establishing a rigorous foundation before model training.</li></ul>
+<h3>🌳 Step 5: Model Development</h3>
+<ul><li>A Decision Tree Classifier was trained using five selected features.</li><li>Two model runs were conducted with different configurations to explore the trade-off between overall accuracy and the ability to correctly detect actual damage events.</li></ul>
+
+<h2>4. What the Data Reveals: Key EDA Findings</h2>
+<h3>Strikes are skyrocketing.</h3>
+<ul><li>In 1990, the FAA recorded roughly 2,120 wildlife strikes.</li><li>By 2019, that number had climbed to 17,341, an 8× increase over 30 years.</li><li>This rise likely reflects a mix of expanding air traffic, growing bird populations, and improved reporting.</li><li>The COVID-19 pandemic caused a notable dip in 2020 (down to 11,620 strikes) as air travel collapsed, but the trend quickly resumed.</li></ul>
+<figure><img loading="lazy" src="../assets/wildlife/by-year.png" alt="Line chart of bird strikes by year, rising from about 2,000 in 1990 to over 17,000 in 2019, with a dip in 2020"></figure>
+<h3>Migration season is danger season.</h3>
+<ul><li>Strike frequency peaks sharply between July and September, ranging from 37,000 to 41,000 incidents per month.</li><li>This aligns closely with North American bird migration patterns.</li><li>Contributing factors include fall migration corridors, shorter daylight hours, food scarcity that pushes birds lower, and roosting behaviors near airfields.</li></ul>
+<figure><img loading="lazy" src="../assets/wildlife/by-month.png" alt="Line chart of bird strikes by month, highest in August at about 41,000"></figure>
+<h3>The approach phase is the most dangerous.</h3>
+<ul><li>Most wildlife strikes occur during the approach phase of flight, when aircraft descend toward airports and enter low-altitude environments where birds are most active.</li><li>This has direct implications for pilot alertness protocols and the timing of airport wildlife deterrence.</li></ul>
+<figure><img loading="lazy" src="../assets/wildlife/by-phase.png" alt="Bar chart of bird strikes by phase of flight, led by approach with 75,224"></figure>
+<h3>Daytime strikes dominate.</h3>
+<ul><li>Strikes are twice as likely to occur during daylight hours as at night.</li><li>Dawn and dusk strikes are relatively rare.</li><li>While this reflects the diurnal activity patterns of most bird species, it is a reminder that clear daytime conditions offer no protection from wildlife hazards.</li></ul>
+<div style="max-width:30rem"><figure><img loading="lazy" src="../assets/wildlife/by-time.png" alt="Donut chart of strikes by time of day: day 61.6%, night 30.3%, dusk 4.46%, dawn 3.59%"></figure></div>
+<h3>Windshields and wings are the most exposed.</h3>
+<ul><li>Windshields, wings, rotors, and noses are the components most commonly struck, a consequence of their forward-facing positions.</li><li>Radome and fuselage show moderate exposure, while the tail and lights are least affected.</li></ul>
+<figure><img loading="lazy" src="../assets/wildlife/by-component.png" alt="Bar chart of strikes by aircraft component. Windshield, wing or rotor, and nose are the most common named parts"></figure>
+<h3>Geographic hotspots follow the flyways.</h3>
+<ul><li>Airports in Denver, Texas, and Chicago report the highest strike volumes.</li><li>These locations sit directly along the Central and Mississippi migratory flyways, corridors through which millions of birds travel each year.</li><li>Their surrounding habitats (rivers, grasslands, mountains) concentrate bird activity precisely where air traffic is densest.</li></ul>
+<figure><img loading="lazy" src="../assets/wildlife/by-location.png" alt="Map of strikes across North America, with the largest circles in Denver, Texas and Chicago"></figure>
+<h3>A note on species.</h3>
+<ul><li>The most common "species" in the dataset is listed as Unknown, a consequence of the physical destruction caused by high-speed impacts, which makes post-strike identification impossible.</li><li>Among identifiable species, Mourning Dove, Killdeer, and Barn Swallow are the top three culprits.</li></ul>
+<figure><img loading="lazy" src="../assets/wildlife/by-species.png" alt="Bar chart of strikes by species. Unknown birds lead, followed by mourning dove, barn swallow and killdeer"></figure>
+
+<h2>5. Statistical Analysis: Confirming What the Charts Suggested</h2>
+<p>Before training any model, Chi-Squared Tests of Independence were used to formally assess whether each candidate feature was statistically significant in predicting aircraft damage.</p>
+<p>All five tested variables returned p-values below 0.001, meaning the null hypothesis of independence was rejected in every case.</p>
+<div class="scroll"><table><thead><tr><th>Tested against damage</th><th>Finding</th><th>p-value</th></tr></thead><tbody><tr><td>Bird size</td><td>Larger birds are significantly more likely to cause damage.</td><td class="num">&lt; 0.001</td></tr><tr><td>Phase of flight</td><td>The flight phase at the time of strike is significantly associated with damage likelihood.</td><td class="num">&lt; 0.001</td></tr><tr><td>Time of day</td><td>Whether a strike occurs at dawn, day, dusk, or night significantly affects damage probability.</td><td class="num">&lt; 0.001</td></tr><tr><td>Aircraft mass</td><td>Aircraft size and mass significantly influence whether damage occurs.</td><td class="num">&lt; 0.001</td></tr><tr><td>Component struck</td><td>Which part of the aircraft is hit is strongly associated with whether damage results.</td><td class="num">&lt; 0.001</td></tr></tbody></table></div>
+<p>This statistical foundation gave strong, evidence-based justification for including all five variables as model features.</p>
+
+<h2>6. The Model: Why a Decision Tree?</h2>
+<p>A Decision Tree Classifier was selected as the primary model. The choice was deliberate. Decision trees produce visual, human-readable decision paths that aviation safety stakeholders can actually follow and act upon, a critical advantage in a safety-critical domain where a black-box model, however accurate, is harder to operationalize. They also require no feature scaling and handle categorical data natively.</p>
+<p>The five model features were:</p>
+<ul><li><strong>SIZE:</strong> Bird size: Small, Medium, or Large</li><li><strong>PHASE_OF_FLIGHT:</strong> Approach, Climb, Landing Roll, Take-off run, and others</li><li><strong>Component_Struck:</strong> Engine, Wing, Tail, Windshield, Fuselage, Radome, Multiple, or None</li><li><strong>TIME_OF_DAY:</strong> Dawn, Day, Dusk, or Night</li><li><strong>AC_MASS:</strong> Aircraft mass on a 1–5 scale, from light to heavy</li></ul>
+
+<h2>7. Results: Two Runs, Two Trade-Offs</h2>
+<p>Two model configurations were tested, each revealing a different trade-off between overall accuracy and the ability to detect actual damage events.</p>
+<div class="scroll"><table class="num"><thead><tr><th>Run</th><th>Accuracy</th><th>True negatives</th><th>False positives</th><th>False negatives</th><th>True positives</th></tr></thead><tbody>
+<tr><td>1. Default configuration</td><td>94.25%</td><td>52,959</td><td>849</td><td>2,470</td><td>1,484</td></tr>
+<tr><td>2. Adjusted thresholds</td><td>83.39%</td><td>45,227</td><td>8,581</td><td>723</td><td>3,231</td></tr></tbody></table></div>
+<div class="pair"><figure><img loading="lazy" src="../assets/wildlife/matrix-run1.png" alt="Confusion matrix for run 1"><figcaption>Run 1: default configuration</figcaption></figure><figure><img loading="lazy" src="../assets/wildlife/matrix-run2.png" alt="Confusion matrix for run 2"><figcaption>Run 2: adjusted thresholds</figcaption></figure></div>
+<p>Run 1 achieves impressive overall accuracy but misses 2,470 actual damage cases (false negatives). In a safety context, these missed positives matter: they represent incidents the model failed to flag as dangerous.</p>
+<p>Run 2 trades overall accuracy for significantly better recall on damage events: it catches 3,231 true damage cases (versus 1,484 in Run 1) and produces far fewer false negatives (723 versus 2,470), though at the cost of more false alarms.</p>
+<p>In safety-critical applications, the cost of a missed positive, failing to predict damage that actually occurs, is typically much higher than the cost of a false alarm. Run 2's configuration, despite its lower headline accuracy, may be the more operationally valuable model.</p>
+
+<h2>Recommendations</h2>
+<p>These findings translate into three high-priority recommendations for airports, airlines, and aviation safety authorities.</p>
+<h3>Seasonal Wildlife Management Programs</h3>
+<p>Significantly expand wildlife control and deterrence at airports during the July–September migration peak.</p>
+<ul><li>This includes active habitat management (reducing grass height, removing standing water, installing bird deterrents)</li><li>Coordination with the U.S. Fish &amp; Wildlife Service</li><li>Issuing heightened safety notices along major migratory flyways such as the Central and Mississippi corridors</li></ul>
+<h3>Engine Protection Priority</h3>
+<p>Because engine strikes carry the highest risk of damage, safety investments should prioritize engine-protection measures, including bird-resistant intake designs, reinforced engine housings, and wildlife radar systems near high-risk habitats.</p>
+<ul><li>Airlines operating near migratory flyways should also review maintenance schedules to include post-peak-season engine inspections.</li></ul>
+<h3>Enhanced Climb-Phase Pilot Training</h3>
+<p>Pilot awareness training already covers the approach phase, but the data highlights a gap: the climb phase is also a significant risk window.</p>
+<ul><li>Enhanced simulator training for wildlife avoidance during climb, particularly at airports near migratory hotspots such as Denver and Chicago O'Hare, could meaningfully reduce high-risk encounters.</li></ul>
+
+<h2>Future Considerations</h2>
+<p>This project lays a strong foundation, but there are clear paths to making the model more powerful and the analysis more complete.</p>
+<ul><li><strong>Better models:</strong> Applying ensemble methods like Random Forest or XGBoost would likely improve accuracy, precision, and recall beyond what a single Decision Tree can achieve.</li><li><strong>Hyperparameter tuning:</strong> A systematic grid search or Bayesian optimization could find optimal tree depth, minimum leaf size, and class weight configurations.</li><li><strong>Richer features:</strong> Incorporating weather conditions, aircraft airspeed, flock size, and visibility data would give the model more signal to work with.</li><li><strong>Damage severity prediction:</strong> Expanding beyond binary classification to predict the level of damage (minor, substantial, destroyed) would make the model significantly more actionable.</li><li><strong>Addressing class imbalance:</strong> Exploring SMOTE oversampling or strategic undersampling could improve the detection of the minority class (damage events).</li><li><strong>Deeper feature engineering:</strong> Further cleaning of the operator field and creation of richer temporal features (holiday periods, weather seasons, migration calendars) could surface additional signal.</li></ul>
+<p><a class="back" href="../#work">Back to all case studies</a></p>
+</main>
+<footer class="study">© 2026 Ann R John 🙂</footer>
+</div>
+</body>
+</html>
