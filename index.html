@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#000000">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ann R John | Business and Data Analyst</title>
 <meta name="description" content="Ann R John is a business and data analyst specializing in healthcare, finance and enterprise analytics.">
@@ -9,33 +10,53 @@
 <meta property="og:description" content="Case studies in healthcare, finance and enterprise analytics.">
 <meta property="og:image" content="https://annrjohn.github.io/assets/cover.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E😀%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#work">Skip to case studies</a>
-<img class="cover" src="assets/cover.jpg" alt="City lights on Earth at night, seen from space">
-<div class="wrap">
-<header>
-<span class="face" aria-hidden="true">😀</span>
-<h1>Hey there! I am Ann</h1>
-<ul class="callouts">
+<a class="skip" href="#work">Skip to projects</a>
+<header class="nav"><div class="wrap">
+<a class="brand" href="./">Ann R John</a>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<!-- GREETING -->
+<section class="hero"><div class="wrap">
+<div>
+<h1>Hey there! I am <span class="keep">Ann <span class="wave" aria-hidden="true">👋</span></span></h1>
+<p class="role">Business | Data Analyst</p>
+<p>I'm a Business Analyst and a data storyteller specializing in healthcare, finance, and enterprise analytics, with a passion for making complex data accessible and meaningful.</p>
+<p class="actions"><a class="btn solid" href="#work">See my work</a><a class="btn" href="#contact">Contact me</a></p>
+<ul class="pills">
 <li><a href="https://www.linkedin.com/in/annravijohn/"><span aria-hidden="true">💼</span>LinkedIn</a></li>
 <li><a href="https://github.com/AnnRJohn"><span aria-hidden="true">💻</span>GitHub</a></li>
 <li><a href="https://public.tableau.com/app/profile/ann.john5968/vizzes"><span aria-hidden="true">📊</span>Tableau</a></li>
 </ul>
-</header>
+</div>
+<svg class="art" viewBox="0 0 560 440" role="img" aria-label="Animated picture of a dashboard with bars, a trend line, a ring chart and a heartbeat">
+<circle class="a-back" cx="290" cy="220" r="200"/>
+<g class="float f1"><rect class="a-card" x="96" y="70" width="330" height="236" rx="16"/><circle class="a-dot" cx="118" cy="92" r="5"/><circle class="a-dot" cx="135" cy="92" r="5"/><circle class="a-dot" cx="152" cy="92" r="5"/>
+<path class="a-line" d="M122 270H400"/>
+<g class="a-bars"><rect x="134" y="210" width="30" height="60" rx="4"/><rect x="178" y="180" width="30" height="90" rx="4"/><rect x="222" y="196" width="30" height="74" rx="4"/><rect x="266" y="150" width="30" height="120" rx="4"/><rect x="310" y="166" width="30" height="104" rx="4"/><rect x="354" y="124" width="30" height="146" rx="4"/></g>
+<path class="a-trend" pathLength="1" d="M149 186 193 156 237 170 281 128 325 142 369 104"/></g>
+<g class="float f2"><rect class="a-card" x="366" y="236" width="150" height="150" rx="16"/><circle class="a-ring" cx="441" cy="311" r="42"/><circle class="a-arc" pathLength="100" cx="441" cy="311" r="42"/></g>
+<g class="float f3"><rect class="a-card" x="40" y="292" width="250" height="96" rx="16"/><path class="a-heart" d="M78 354c-14-10-20-17-20-25a11 11 0 0 1 20-6 11 11 0 0 1 20 6c0 8-6 15-20 25z"/><path class="a-pulse" pathLength="1" d="M114 342h34l10-24 16 46 14-34 8 12h70"/></g>
+<g class="float f4"><circle class="a-bubble" cx="470" cy="112" r="34"/><path class="a-check" d="M455 113l11 11 20-23"/></g>
+</svg>
+</div></section>
 
-<main class="main">
 <!-- BIO -->
-<div class="bio">
-<h2>Business | Data Analyst</h2>
-<p>I'm a Business Analyst and a data storyteller specializing in healthcare, finance, and enterprise analytics, with a passion for making complex data accessible and meaningful.</p>
+<section class="about reveal"><div class="wrap">
+<img src="assets/desk.jpg" width="1100" height="729" alt="Illustration of a woman working on a laptop at a desk, with a cat asleep beside her">
+<div><h2>What I do</h2>
 <p>With 5+ years of experience across healthcare, digital health, and fintech, I've built enterprise dashboards, led cross-functional requirements workshops, and translated complex business problems into clear, data-driven solutions.</p>
 <p>I'm also a master's student focusing on eHealth, with hands-on experience in health data standards such as FHIR from my previous work.</p>
-<p>I thrive at the intersection of people, strategy, and technology, collaborating with stakeholders, championing data adoption, and ensuring the right insights reach the right hands. My goal is to use data not just to drive decisions, but to improve the systems and communities that depend on them.</p>
-</div>
+<p>I thrive at the intersection of people, strategy, and technology, collaborating with stakeholders, championing data adoption, and ensuring the right insights reach the right hands. My goal is to use data not just to drive decisions, but to improve the systems and communities that depend on them.</p></div>
+</div></section>
+
 <!-- CASE STUDIES: copy one <li class="card"> block to add a project -->
-<div id="work">
+<main id="work" class="reveal"><div class="wrap">
 <h2>Case Study Gallery</h2>
 <ul class="gallery">
 <li class="card big"><img src="assets/carrycare.png" alt="CarryCare health summary for a made-up patient">
@@ -47,7 +68,7 @@
 <li class="card"><img src="assets/plantco.jpg" alt="">
 <div class="text"><h3>💵 <a href="plant-co/">Plant Co. Gross Profit Performance Brief (2022–2024)</a></h3><p>A Power BI sales dashboard that tracks revenue, gross profit and quantity across markets, products and accounts.</p>
 <ul class="tags"><li>Power BI</li><li>Finance</li><li>Data Visualization</li></ul></div></li>
-<li class="card"><div class="plot"><strong>Share who bought a bike, by commute</strong><ul class="bars"><li><span>Under 1 mile</span><span class="track"><i style="--w:91.1%"></i><b>55%</b></span></li><li><span>1–2 miles</span><span class="track"><i style="--w:75.9%"></i><b>46%</b></span></li><li><span>2–5 miles</span><span class="track"><i style="--w:97.7%"></i><b>59%</b></span></li><li><span>5–10 miles</span><span class="track"><i style="--w:66.0%"></i><b>40%</b></span></li><li class=hot><span>Over 10</span><span class="track"><i style="--w:49.5%"></i><b>30%</b></span></li></ul></div>
+<li class="card"><div class="plot" data-chart="bike"><strong>Share who bought a bike, by commute</strong><ul class="bars"><li><span>Under 1 mile</span><span class="track"><i style="--w:91.1%"></i><b>55%</b></span></li><li><span>1–2 miles</span><span class="track"><i style="--w:75.9%"></i><b>46%</b></span></li><li><span>2–5 miles</span><span class="track"><i style="--w:97.7%"></i><b>59%</b></span></li><li><span>5–10 miles</span><span class="track"><i style="--w:66.0%"></i><b>40%</b></span></li><li class=hot><span>Over 10</span><span class="track"><i style="--w:49.5%"></i><b>30%</b></span></li></ul></div>
 <div class="text"><h3>🚲 <a href="https://github.com/AnnRJohn/ExcelProjects">Bike Sales Dashboard</a></h3><p>Who buys a bike? An Excel dashboard of 1,000 customers. Those with the longest commutes bought least often.</p>
 <ul class="tags"><li>Excel</li><li>Data Visualization</li></ul></div></li>
 <li class="card"><div class="plot"><strong>Listings by number of bedrooms</strong><ul class="bars"><li class=hot><span>1 bedroom</span><span class="track"><i style="--w:100.0%"></i><b>1,530</b></span></li><li><span>2 bedrooms</span><span class="track"><i style="--w:26.6%"></i><b>407</b></span></li><li><span>3 bedrooms</span><span class="track"><i style="--w:11.5%"></i><b>176</b></span></li><li><span>4 bedrooms</span><span class="track"><i style="--w:2.8%"></i><b>43</b></span></li><li><span>5 bedrooms</span><span class="track"><i style="--w:1.0%"></i><b>15</b></span></li><li><span>6 bedrooms</span><span class="track"><i style="--w:0.3%"></i><b>5</b></span></li></ul></div>
@@ -57,33 +78,37 @@
 <div class="text"><h3>🚁 <a href="https://github.com/AnnRJohn/pythonprojects">Prison Escapes by Helicopter</a></h3><p>A guided Python project that cleans Wikipedia’s list of escapes and counts the attempts in each year.</p>
 <ul class="tags"><li>Python</li><li>Data Cleaning</li></ul></div></li>
 </ul>
-</div>
-</main>
+</div></main>
 
 <!-- SKILLS -->
-<section>
+<section id="skills" class="reveal"><div class="wrap">
 <h2>Skills</h2>
 <div class="skills">
 <div><h3>Software</h3><ul><li>Excel</li><li>Google Sheets</li><li>SQL</li><li>Python</li><li>Tableau</li><li>Power BI</li><li>Notion</li><li>PowerPoint</li><li>Google Slides</li></ul></div>
 <div><h3>Expertise</h3><ul><li>Healthcare</li><li>eHealth</li><li>FHIR</li><li>Finance</li><li>Business Analytics</li><li>Data Analytics</li><li>Data Visualization</li><li>Data Modelling</li><li>Data Cleaning</li><li>Machine Learning</li><li>Project Management</li></ul></div>
 <div><h3>Language</h3><ul><li>English</li></ul></div>
 </div>
-</section>
+</div></section>
 
-<section class="company"><h2>Companies</h2><div>I currently work at<p>Hamilton Health Sciences</p></div></section>
+<!-- EXPERIENCE -->
+<section id="experience" class="reveal"><div class="wrap">
+<h2>Experience and education</h2>
+<div class="two">
+<div class="panel"><span aria-hidden="true">🏥</span><h3>Hamilton Health Sciences</h3><p>Where I currently work</p></div>
+<div class="panel"><span aria-hidden="true">🎓</span><h3>Master's student</h3><p>Focusing on eHealth</p></div>
+</div>
+</div></section>
 
 <!-- CONTACT -->
-<section class="contact">
-<div><h2>Contact</h2>
+<section id="contact" class="reveal"><div class="wrap">
+<h2>Contact</h2>
 <ul class="callouts">
 <li><a href="https://www.linkedin.com/in/annravijohn/"><span aria-hidden="true">💼</span>LinkedIn</a></li>
 <li><a href="https://github.com/AnnRJohn"><span aria-hidden="true">💻</span>GitHub</a></li>
 <li><a href="https://public.tableau.com/app/profile/ann.john5968/vizzes"><span aria-hidden="true">📊</span>Tableau</a></li>
 <li><a href="mailto:annravijoh@gmail.com"><span aria-hidden="true">📧</span>annravijoh@gmail.com</a></li>
-</ul></div>
-<img src="assets/desk.jpg" alt="Illustration of a woman working on a laptop at a desk, with a cat asleep beside her">
-</section>
-<footer>© 2026 Ann R John 🙂</footer>
-</div>
+</ul>
+</div></section>
+<footer><div class="wrap">© 2026 Ann R John 🙂</div></footer>
 </body>
 </html>

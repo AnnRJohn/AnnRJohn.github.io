@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#000000">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wildlife Strikes | Ann R John</title>
 <meta name="description" content="Using machine learning to predict aircraft damage from wildlife strikes, before they become disasters.">
@@ -9,9 +10,15 @@
 <meta property="og:description" content="Using machine learning to predict aircraft damage from wildlife strikes, before they become disasters.">
 <meta property="og:image" content="https://annrjohn.github.io/assets/wildlife.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E😀%3C/text%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
 </head>
 <body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="../">Ann R John</a>
+<nav aria-label="Main"><a href="../#work">Work</a><a href="../#skills">Skills</a><a href="../#experience">Experience</a><a href="../#contact">Contact</a></nav>
+</div></header>
 <img class="cover" src="../assets/wildlife.jpg" alt="A person inside a large wind tunnel fan">
 <div class="wrap">
 <main class="study">
@@ -87,6 +94,7 @@
 <div class="scroll"><table class="num"><thead><tr><th>Run</th><th>Accuracy</th><th>True negatives</th><th>False positives</th><th>False negatives</th><th>True positives</th></tr></thead><tbody>
 <tr><td>1. Default configuration</td><td>94.25%</td><td>52,959</td><td>849</td><td>2,470</td><td>1,484</td></tr>
 <tr><td>2. Adjusted thresholds</td><td>83.39%</td><td>45,227</td><td>8,581</td><td>723</td><td>3,231</td></tr></tbody></table></div>
+<div data-model></div>
 <div class="pair"><figure><img loading="lazy" src="../assets/wildlife/matrix-run1.png" alt="Confusion matrix for run 1"><figcaption>Run 1: default configuration</figcaption></figure><figure><img loading="lazy" src="../assets/wildlife/matrix-run2.png" alt="Confusion matrix for run 2"><figcaption>Run 2: adjusted thresholds</figcaption></figure></div>
 <p>Run 1 achieves impressive overall accuracy but misses 2,470 actual damage cases (false negatives). In a safety context, these missed positives matter: they represent incidents the model failed to flag as dangerous.</p>
 <p>Run 2 trades overall accuracy for significantly better recall on damage events: it catches 3,231 true damage cases (versus 1,484 in Run 1) and produces far fewer false negatives (723 versus 2,470), though at the cost of more false alarms.</p>
